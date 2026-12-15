@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Quizly — a fast, friendly quiz app for college students. Pick a subject, choose a difficulty, and beat the clock.">
+  <title>Quizly — College Quiz App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#main" data-screen="setup" aria-label="Quizly home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        Quiz<span>ly</span>
+      </a>
+      <nav class="top-nav" aria-label="Main navigation">
+        <button class="nav-btn is-active" type="button" data-screen="setup">Home</button>
+        <button class="nav-btn" type="button" data-screen="leaderboard">Leaderboard</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+
+    <!-- SETUP ---------------------------------------------------------------- -->
+    <section class="screen is-active" id="screen-setup" aria-labelledby="setup-title">
+      <div class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Built for college life</p>
+          <h1 id="setup-title" tabindex="-1">Test what you <span class="accent">actually know.</span></h1>
+          <p class="hero-lead">Pick a subject, set the difficulty, and race the clock. Instant explanations turn every question into a study session.</p>
+
+          <div class="feature-row" aria-label="App features">
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true">⏱️</span>
+              <div><strong>Beat the clock</strong><span>Timer on every question</span></div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true">💡</span>
+              <div><strong>Learn as you go</strong><span>Explanations after each answer</span></div>
+            </div>
+            <div class="feature">
+              <span class="feature-icon" aria-hidden="true">🏆</span>
+              <div><strong>Climb the board</strong><span>Your best scores saved locally</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-side" aria-hidden="true">
+          <div class="float-card card-one">
+            <span class="mini-label">Question 7 of 10</span>
+            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="mini-answer correct">✓ Correct answer</div>
+          </div>
+          <div class="float-card card-two">
+            <span class="mini-label">Time left</span>
+            <strong class="mini-timer">18<span>s</span></strong>
+            <div class="mini-track"><i></i></div>
+          </div>
+          <div class="float-orb"></div>
+        </div>
+      </div>
+
+      <form class="setup-card" id="setup-form">
+        <div class="setup-head">
+          <div>
+            <h2>Set up your quiz</h2>
+            <p>Takes less than a minute. No sign-up needed.</p>
+          </div>
+          <span class="setup-step">01 / 01</span>
+        </div>
+
+        <div class="field-grid">
+          <div class="field field-wide">
+            <label for="player-name">Your name <span class="muted">(for the leaderboard)</span></label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">👤</span>
+              <input id="player-name" name="playerName" type="text" maxlength="24" placeholder="e.g. Alex" autocomplete="nickname">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="subject-select">Subject</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">📚</span>
+              <select id="subject-select" name="subject"></select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="difficulty-select">Difficulty</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🎯</span>
+              <select id="difficulty-select" name="difficulty">
+                <option value="mixed">Mixed</option>
+                <option value="easy">Easy</option>
+                <option value="medium">Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="count-select">Questions</label>
+            <div class="input-wrap">
+              <span class="input-icon" aria-hidden="true">🔢</span>
+              <select id="count-select" name="count">
+                <option value="5">5 questions</option>
+                <option value="10" selected>10 questions</option>
+                <option value="15">15 questions</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field availability">
+            <span class="availability-label">Question pool</span>
+            <strong id="available-count">—</strong>
+            <p id="pool-note">Change filters to see what’s available.</p>
+          </div>
+        </div>
+
+        <div class="setup-footer">
+          <p class="time-key"><span class="key easy"></span> Easy 25s <span class="key medium"></span> Medium 20s <span class="key hard"></span> Hard 15s</p>
+          <button class="btn btn-lg" type="submit">Start quiz <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+
+    <!-- QUIZ ------------------------------------------------------------------ -->
+    <section class="screen" id="screen-quiz" aria-labelledby="question-text" hidden>
+      <div class="quiz-shell">
+        <div class="quiz-head">
+          <div class="quiz-tags">
+            <span class="pill" id="quiz-subject">Subject</span>
+            <span class="pill pill-alt" id="quiz-difficulty">Difficulty</span>
+          </div>
+          <p class="question-counter">Question <strong id="q-current">1</strong> <span>of</span> <strong id="q-total">10</strong></p>
+        </div>
+
+        <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="timer-head">
+          <span><span aria-hidden="true">⏳</span> Time left</span>
+          <strong id="timer-text">25s</strong>
+        </div>
+        <div class="timer-track" id="timer-track" role="timer" aria-live="off">
+          <div class="timer-fill good" id="timer-fill"></div>
+        </div>
+
+        <article class="question-card">
+          <p class="question-kicker" id="q-subject-label">Subject · Difficulty</p>
+          <h2 id="question-text" tabindex="-1">Question text</h2>
+          <div class="options" id="options" role="group" aria-label="Answer choices"></div>
+          <div class="feedback" id="feedback" hidden aria-live="polite"></div>
+        </article>
+
+        <div class="quiz-actions">
+          <p class="keyboard-hint">Tip: press <kbd>1</kbd>–<kbd>4</kbd> or <kbd>A</kbd>–<kbd>D</kbd> to answer</p>
+          <button class="btn" id="next-btn" type="button" disabled>Next question <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTS --------------------------------------------------------------- -->
+    <section class="screen" id="screen-results" aria-labelledby="results-title" hidden>
+      <div class="results-shell">
+        <div class="results-hero card">
+          <div class="score-ring" id="score-ring" style="--pct: 0">
+            <div class="score-ring-inner">
+              <strong id="score-percent">0%</strong>
+              <span>accuracy</span>
+            </div>
+          </div>
+          <div class="results-copy">
+            <p class="eyebrow"><span class="dot"></span> Quiz complete</p>
+            <h2 id="results-title" tabindex="-1">Nice work!</h2>
+            <p id="results-subtitle">Here’s how you did.</p>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card"><span class="stat-num" id="stat-correct">0</span><span class="stat-label">Correct</span></div>
+          <div class="stat-card"><span class="stat-num" id="stat-wrong">0</span><span class="stat-label">Missed</span></div>
+          <div class="stat-card"><span class="stat-num" id="stat-points">0</span><span class="stat-label">Points earned</span></div>
+          <div class="stat-card"><span class="stat-num" id="stat-time">0s</span><span class="stat-label">Total time</span></div>
+        </div>
+
+        <div class="results-columns">
+          <section class="card panel" aria-labelledby="breakdown-heading">
+            <h3 id="breakdown-heading">Performance breakdown</h3>
+            <div id="breakdown" class="breakdown"></div>
+          </section>
+
+          <section class="card panel" aria-labelledby="review-heading">
+            <h3 id="review-heading">Review answers</h3>
+            <div id="review-list" class="review-list"></div>
+          </section>
+        </div>
+
+        <div class="results-actions">
+          <button class="btn btn-lg" id="again-btn" type="button">Play again</button>
+          <button class="btn btn-lg btn-ghost" id="setup-btn" type="button">Change settings</button>
+          <button class="btn btn-lg btn-ghost" data-screen="leaderboard" type="button">View leaderboard</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEADERBOARD ----------------------------------------------------------- -->
+    <section class="screen" id="screen-leaderboard" aria-labelledby="leaderboard-title" hidden>
+      <div class="leaderboard-shell">
+        <div class="board-head card">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> Local records</p>
+            <h2 id="leaderboard-title" tabindex="-1">Leaderboard</h2>
+            <p class="board-sub">Your top 10 scores, saved in this browser only.</p>
+          </div>
+          <div class="board-controls">
+            <label class="sr-only" for="board-filter">Filter by subject</label>
+            <select id="board-filter">
+              <option value="all">All subjects</option>
+            </select>
+            <button class="btn btn-sm btn-danger" id="clear-btn" type="button">Clear history</button>
+          </div>
+        </div>
+
+        <div class="card board-card">
+          <div class="board-headings" aria-hidden="true">
+            <span>#</span><span>Student</span><span>Quiz</span><span>Score</span><span>Date</span>
+          </div>
+          <div id="leaderboard-list" class="leaderboard-list"></div>
+        </div>
+
+        <p class="board-footnote">Scores are stored with localStorage on this device. Clearing browser data will remove them.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Quizly · Study smart, not long.</span>
+      <span>Made for college students.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
